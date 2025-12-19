@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <h1>儿童识字小报生成器</h1>
+            <p class="subtitle">为5-9岁儿童打造的识字学习小报</p>
+        </header>
+
+        <!-- API Key 设置区域 -->
+        <div id="api-key-section" class="card">
+            <div class="card-header">
+                <h2>API 密钥设置</h2>
+                <button id="toggle-api-section" class="btn btn-small">▼</button>
+            </div>
+            <div id="api-content">
+                <div class="api-status" id="api-status">
+                    <span class="status-label">状态：</span>
+                    <span class="status-value" id="status-value">未设置</span>
+                </div>
+                <div class="input-group">
+                    <label for="api-key">Nano Banana Pro API Key:</label>
+                    <input type="password" id="api-key" placeholder="请输入您的API密钥">
+                    <button id="save-api-key" class="btn btn-primary">保存</button>
+                    <button id="toggle-api-key" class="btn btn-secondary">显示</button>
+                </div>
+                <p class="hint">获取API Key请访问：<a href="https://kie.ai/api-key" target="_blank">https://kie.ai/api-key</a></p>
+            </div>
+        </div>
+
+        <!-- 主题选择区域 -->
+        <div id="theme-selection-section" class="card">
+            <h2>选择主题</h2>
+
+            <!-- 第一步：选择分类 -->
+            <div class="step">
+                <h3>第一步：选择分类</h3>
+                <div id="category-buttons" class="button-group">
+                    <!-- 分类按钮将通过JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- 第二步：选择具体主题 -->
+            <div class="step" id="theme-step" style="display: none;">
+                <h3>第二步：选择主题</h3>
+                <div id="theme-buttons" class="button-group">
+                    <!-- 主题按钮将通过JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- 第三步：选择标题 -->
+            <div class="step" id="title-step" style="display: none;">
+                <h3>第三步：选择标题</h3>
+                <div id="title-buttons" class="button-group">
+                    <!-- 标题按钮将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 生成按钮 -->
+        <div id="generate-section" class="card" style="display: none;">
+            <button id="generate-btn" class="btn btn-large btn-primary">生成识字小报</button>
+        </div>
+
+        <!-- 进度显示 -->
+        <div id="progress-section" class="card" style="display: none;">
+            <h2>生成进度</h2>
+            <div class="progress-container">
+                <div class="spinner"></div>
+                <p id="progress-text">正在创建任务...</p>
+            </div>
+        </div>
+
+        <!-- 结果展示 -->
+        <div id="result-section" class="card" style="display: none;">
+            <h2>生成结果</h2>
+            <div class="result-container">
+                <img id="result-image" alt="生成的识字小报">
+                <div class="result-info">
+                    <p><strong>主题:</strong> <span id="result-theme"></span></p>
+                    <p><strong>标题:</strong> <span id="result-title"></span></p>
+                    <p><strong>生成时间:</strong> <span id="result-time"></span></p>
+                    <button id="download-btn" class="btn btn-secondary">下载图片</button>
+                    <button id="new-generate-btn" class="btn btn-primary">生成新的小报</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 提示词预览（可选） -->
+        <div id="prompt-preview" class="card" style="display: none;">
+            <h2>提示词预览</h2>
+            <button id="toggle-prompt" class="btn btn-secondary">显示/隐藏</button>
+            <pre id="prompt-content" style="display: none;"></pre>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
